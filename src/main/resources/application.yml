@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: interstellar-charter
+  datasource:
+    url: jdbc:postgresql://localhost:${DB_PORT:5432}/interstellar
+    username: interstellar
+    password: ${DB_PASSWORD:interstellar}
+  mvc:
+    problemdetails:
+      enabled: true
+
+swapi:
+  # http: busca na SWAPI. seed: lê os arquivos de src/main/resources/seed (veja scripts/fetch-seed).
+  source: http
+  base-url: https://swapi.info/api
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
